@@ -1,0 +1,30 @@
+import mongoose from "mongoose";
+
+const menuItemSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
+    minlength: 3,
+  },
+  price: {
+    type: Number,
+    required: true,
+    min: 0,
+  },
+  category: {
+    type: String,
+    enum: ["Soups", "Swallow", "Jollof", "Dessert"],
+    required: true,
+  },
+  ingredients: [String],
+  available: {
+    type: Boolean,
+    default: true,
+  },
+  createdAT: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+module.exports = mongoose.model("MenuItem", menuItemSchema);
