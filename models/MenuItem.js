@@ -21,7 +21,7 @@ const menuItemSchema = new mongoose.Schema({
     type: Boolean,
     default: true,
   },
-  createdAT: {
+  createdAt: {
     type: Date,
     default: Date.now,
   },
