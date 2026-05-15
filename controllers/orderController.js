@@ -6,7 +6,7 @@ exports.placeOrder = async (req, res) => {
     const { customerName, customerPhone, items } = req.body;
 
     let totalAmount = 0;
-    const orderItems = [];
+    let orderItems = [];
 
     for (let item of items) {
       const menuItem = await MenuItem.findById(item.menuItemId);
