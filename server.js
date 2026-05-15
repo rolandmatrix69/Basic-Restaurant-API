@@ -16,6 +16,10 @@ mongoose
   .catch((err) => console.log("MongoDB connection error:", err));
 
 const PORT = process.env.PORT || 8000;
+
+const menuRoutes = require("./routes/menuRoutes");
+app.use("/api/menu", menuRoutes);
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
