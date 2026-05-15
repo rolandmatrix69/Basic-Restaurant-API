@@ -18,7 +18,10 @@ mongoose
 const PORT = process.env.PORT || 8000;
 
 const menuRoutes = require("./routes/menuRoutes");
+const orderRoutes = require("./routes/orderRoutes");
+
 app.use("/api/menu", menuRoutes);
+app.use("/api/orders", orderRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
