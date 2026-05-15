@@ -36,7 +36,7 @@ exports.getAllMenuItems = async (req, res) => {
   }
 };
 
-exports.getAllMenuItemsById = async (req, res) => {
+exports.getMenuItemById = async (req, res) => {
   try {
     const item = await MenuItem.findById(req.params.id);
 
