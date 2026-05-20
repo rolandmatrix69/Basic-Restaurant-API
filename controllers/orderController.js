@@ -3,7 +3,7 @@ const MenuItem = require("../models/MenuItem");
 
 exports.placeOrder = async (req, res) => {
   try {
-    const { customerName, customerPhone, items } = req.body;
+    const { items } = req.body;
 
     let totalAmount = 0;
     let orderItems = [];
@@ -27,8 +27,9 @@ exports.placeOrder = async (req, res) => {
     }
 
     const newOrder = await Order.create({
-      customerName,
-      customerPhone,
+      customerName: req.user.name,
+      customerPhone: req.user.phone,
+      userId: req.user.id,
       items: orderItems,
       totalAmount,
       status: "pending",
@@ -41,6 +42,23 @@ exports.placeOrder = async (req, res) => {
   } catch (error) {
     res.status(400).json({
       message: "Error placing order",
+      error: error.message,
+    });
+  }
+};
+
+exports.getMyOrders = async (req, res) => {
+  try {
+    const orders = await Order.find({ userId: req.user.id }).sort({ createdAt: -1 });
+
+    res.status(200).json({
+      message: "My orders retrieved successfully",
+      count: orders.length,
+      data: orders,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error retrieving orders",
       error: error.message,
     });
   }

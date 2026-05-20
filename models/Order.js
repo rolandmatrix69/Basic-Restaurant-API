@@ -3,11 +3,16 @@ const mongoose = require("mongoose");
 const orderSchema = new mongoose.Schema({
   customerName: {
     type: String,
-    required: true,
+    required: false,
     minlength: 2,
   },
   customerPhone: {
     type: String,
+    required: false,
+  },
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
     required: true,
   },
   items: [
